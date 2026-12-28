@@ -1,23 +1,60 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>慧学 · 课程服务</title><link rel="stylesheet" href="/style.css">
-<header><strong>慧学　/　课程服务</strong><small id="version"></small></header>
-<main><h1>课程与考试</h1><p>教学演示 · 使用模拟数据</p>
-<section><h2>课程题库</h2><div id="questions"></div></section>
-<section><h2>成绩记录</h2><div id="scores"></div></section></main>
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>慧学 · 课程分析</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><strong>慧学　 /　 课程与考试</strong><div><small id="version"></small>　 <a href="/mobile">移动课堂 ↗</a></div></header>
+<main>
+<div class="row"><div><small>教学工作台　/　考试分析</small><h1>课程成绩概览</h1></div>
+<select aria-label="选择课程" id="course"></select></div>
+<div id="tiles" aria-live="polite"></div>
+<div class="split">
+<section><h2>分数段分布</h2><div id="chart"></div><small>统计口径　缺考不计入平均分和及格率</small></section>
+<section><h2>成绩明细</h2><div id="scores"></div></section></div>
+<section class="bank"><div class="row"><h2>课程题库</h2><input aria-label="搜索题干" placeholder="搜索题干…" id="search" type="search"></div><div id="questions"></div></section>
+<small>课堂演示　 /　 所有成绩均为合成数据</small><p id="error" role="alert"></p>
+</main>
 <script>
-const get = path => fetch('/api/'+path).then(r => r.json());
-async function init(){
-  const [h,c,q,s] = await Promise.all(['health','courses','questions','scores'].map(get));
-  document.getElementById('version').textContent='v'+h.version;
-  function show(id, rows){
-    for(const line of rows){
-      const p=document.createElement('p');
-      p.textContent=line;
-      document.getElementById(id).append(p);
-    }
-  }
-  show('questions', q.map(x=>c[x.course]+'　'+x.id+'　'+x.title));
-  show('scores', s.map(x=>c[x.course]+'　'+x.student+'　'+(x.score??'缺考')));
+const $=id=>document.getElementById(id);
+const get=async path=>{
+  const res=await fetch('/api/'+path);
+  if(!res.ok) throw new Error('加载失败，请检查服务版本');
+  return res.json();
+};
+function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function row(...nodes){const e=el('div','');e.className='row';e.append(...nodes);return e}
+function error(err){$('error').textContent=err.message}
+let queryId=0;
+async function questions(){
+  const id=++queryId;
+  const query=new URLSearchParams({course:$('course').value,q:$('search').value});
+  const entries=await get('questions?'+query);
+  if(queryId!==id)return;
+  $('questions').replaceChildren(...entries.map(v=>row(el('span',v.id+'　'+v.title),el('small',v.kind))));
+  if(!entries.length)$('questions').textContent='未找到匹配的题目';
 }
-init();
-</script></html>
+async function update(){
+  const code=$('course').value;
+  const [r,marks]=await Promise.all(['report','scores'].map(x=>get(x+'?course='+code)));
+  if(code!==$('course').value)return;
+  const tiles=[['实考人数',r.count+' 人'],['缺考人数',r.absent+' 人'],
+    ['平均分',r.mean===null?'暂无数据':r.mean.toFixed(1)],['及格率',r.pass_rate===null?'暂无数据':r.pass_rate.toFixed(1)+'%']];
+  $('tiles').replaceChildren(...tiles.map(([k,v])=>{const box=el('article','');box.append(el('small',k),el('b',v));return box}));
+  $('chart').replaceChildren(...r.bins.map((n,i)=>{
+    const bar=el('div','');bar.className='bar';const fill=el('i','');
+    fill.style.width=(100*n/Math.max(1,...r.bins))+'%';bar.append(fill);
+    return row(el('span',['0 – 59','60 – 74','75 – 89','90 – 100'][i]),bar,el('b',n+' 人'));
+  }));
+  $('scores').replaceChildren(...marks.map(x=>row(el('span',x.student),el('b',x.score??'缺考'))));
+  if(!marks.length)$('scores').textContent='暂无数据';
+  await questions();
+}
+async function init(){
+  const [h,c]=await Promise.all(['health','courses'].map(get));
+  $('version').textContent='v'+h.version;
+  Object.entries(c).forEach(([k,v])=>$('course').add(new Option(v,k)));
+  $('course').onchange=()=>update().catch(error);
+  $('search').oninput=()=>questions().catch(error);
+  await update();
+}
+init().catch(error);
+</script></body></html>
