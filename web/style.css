@@ -1,5 +1,20 @@
-body{margin:0;font:16px/1.65 "Microsoft YaHei",sans-serif;color:#1b3149;background:#f1f5fa}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 7%;background:#153650;color:white}
-main{max-width:1040px;margin:35px auto;padding:0 5%}
-section{background:white;border:1px solid #dce4ee;border-radius:14px;padding:20px 26px;margin:20px 0}
-h1,h2,p{margin:0 0 12px}h2{font-size:19px}small{letter-spacing:1px}p{color:#49647c}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 "Microsoft YaHei",sans-serif;color:#183554;background:#f3f6fa;font-variant-numeric:tabular-nums}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:14px}
+header{padding:16px max(calc((100% - 1060px)/2),5%);background:#12314d;color:white}
+header strong{font-size:18px}header small,header a{color:#cbf1ef;text-decoration:none}
+main{width:min(1060px,90%);margin:28px auto}
+section,article{background:white;border:1px solid #e0e7ef;border-radius:14px;padding:20px 24px}
+h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:.04em}h2{font-size:18px}
+small{font-size:13px;color:#586f87}
+input,select{max-width:52%;padding:10px 12px;font:inherit;background:white;border:1px solid #ccd9e5;color:inherit;border-radius:8px}
+#tiles,.split{display:grid;gap:16px;margin:18px 0;grid-template-columns:repeat(4,1fr)}
+article b{display:block;font-size:26px}article:last-child{background:#006f69;color:white}article:last-child small{color:#bcf0e6}
+.split{grid-template-columns:1.45fr 1fr}
+#scores .row,#questions .row{padding:6px 0;border-bottom:1px solid #eef1f4}
+#scores,#questions{margin-top:10px}
+#chart{margin:20px 0}#chart .row{margin:17px 0}#chart span{min-width:70px}
+.bar{height:13px;background:#edf3f7;flex:1;border-radius:5px}.bar i{display:block;height:100%;background:#107d79;border-radius:5px}
+#chart .row:first-child i{background:#d89045}
+.bank{margin-bottom:16px}
+@media(max-width:700px){#tiles{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}header strong{font-size:14px}h1{font-size:21px}article,section{padding:14px}article b{font-size:21px}header small{display:none}input,select{font-size:13px}main{margin:20px auto}}

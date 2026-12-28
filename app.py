@@ -3,11 +3,13 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
-from backend.data import COURSES, QUESTIONS, SCORES
+from backend.data import COURSES, SCORES
+from backend.catalog import search
 
 ROOT = Path(__file__).resolve().parent
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 PAGES = {"/": ("web/index.html", "text/html"), "/style.css": ("web/style.css", "text/css")}
+PAGES["/mobile"] = ("mobile/index.html", "text/html")
 
 
 def route(path, params):
@@ -16,10 +18,13 @@ def route(path, params):
     if path == "/api/courses":
         return COURSES
     if path == "/api/questions":
-        return QUESTIONS
+        return search(params)
     if path == "/api/scores":
         course = params.get("course")
         return [r for r in SCORES if not course or r["course"] == course]
+    if path == "/api/report":
+        from backend.report import summarize
+        return summarize(route("/api/scores", params))
     return None
 
 
