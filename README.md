@@ -9,3 +9,5 @@ Python 3.10+，只需标准库。在项目根目录执行 `python app.py`，浏�
 ## 当前基线
 
 v1.5.0 支持课程题库、成绩列表和 /api/health 健康检查。接管记录见 [REQ-000](../../issues/1)。
+
+补丁 v1.5.1 支持 /api/scores?course=spm，详见 [CR-002](docs/changes/CR-002.md)。
