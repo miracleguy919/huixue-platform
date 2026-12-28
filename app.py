@@ -22,6 +22,9 @@ def route(path, params):
     if path == "/api/scores":
         course = params.get("course")
         return [r for r in SCORES if not course or r["course"] == course]
+    if path == "/api/report":
+        from backend.report import summarize
+        return summarize(route("/api/scores", params))
     return None
 
 
