@@ -1,0 +1,86 @@
+{
+  "finished_utc": "2026-12-28T06:06:37.265675+00:00",
+  "stages": [
+    {
+      "environment": "test",
+      "tag": "v2.0.0-rc.1",
+      "commit": "1f9c1990070dc1d46d8d4c23e560fd9855c8ffcd",
+      "file": "huixue-v2.0.0-rc.1.zip",
+      "sha256": "808c50c938c175409003e3ac3aaff62ff6c0a6454d8b56527eacecae10194976",
+      "bytes": 23396,
+      "checks": {
+        "health": {
+          "status": "ok",
+          "version": "2.0.0-rc.1"
+        },
+        "spm_rows": 6,
+        "report": {
+          "count": 5,
+          "absent": 1,
+          "mean": 75.0,
+          "pass_rate": 80.0,
+          "bins": [
+            1,
+            1,
+            2,
+            1
+          ]
+        },
+        "mobile": true,
+        "catalog": true
+      },
+      "suite": [
+        "Ran 13 tests in 0.001s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "environment": "production-simulation",
+      "tag": "v2.0.0-rc.1",
+      "commit": "1f9c1990070dc1d46d8d4c23e560fd9855c8ffcd",
+      "file": "huixue-v2.0.0-rc.1.zip",
+      "sha256": "808c50c938c175409003e3ac3aaff62ff6c0a6454d8b56527eacecae10194976",
+      "bytes": 23396,
+      "checks": {
+        "health": {
+          "status": "ok",
+          "version": "2.0.0-rc.1"
+        },
+        "spm_rows": 6,
+        "report": {
+          "count": 5,
+          "absent": 1,
+          "mean": 75.0,
+          "pass_rate": 80.0,
+          "bins": [
+            1,
+            1,
+            2,
+            1
+          ]
+        },
+        "mobile": true,
+        "catalog": true
+      }
+    },
+    {
+      "environment": "rollback",
+      "tag": "v1.5.1",
+      "commit": "85db43c208aa8a35eb5fdc795728d4b38a96a01d",
+      "file": "huixue-v1.5.1.zip",
+      "sha256": "1592a2cc253c6fa258157c2ce7adf87ee318c4f27bc19bb3596ac56648ef7f7b",
+      "bytes": 7098,
+      "checks": {
+        "health": {
+          "status": "ok",
+          "version": "1.5.1"
+        },
+        "spm_rows": 6
+      }
+    }
+  ],
+  "rollback_seconds": 0.229,
+  "limit_seconds": 1800,
+  "passed": true
+}

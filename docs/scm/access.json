@@ -1,0 +1,33 @@
+{
+  "repository": "miracleguy919/huixue-platform",
+  "visibility": "public",
+  "checked_at": "2026-12-28T14:06:05.0201107+08:00",
+  "collaborators": [
+    {
+      "login": "miracleguy919",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "pull": true,
+        "push": true,
+        "triage": true
+      },
+      "role_name": "admin"
+    }
+  ],
+  "pending_invitations": 0,
+  "main": {
+    "allow_deletions": false,
+    "allow_force_pushes": false,
+    "enforce_admins": true,
+    "required_conversation_resolution": true,
+    "required_pull_request_reviews": 0
+  },
+  "develop": {
+    "allow_deletions": false,
+    "allow_force_pushes": false,
+    "enforce_admins": true,
+    "required_conversation_resolution": true,
+    "required_pull_request_reviews": 0
+  }
+}
