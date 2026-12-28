@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>慧学 · 课程服务</title><link rel="stylesheet" href="/style.css">
+<header><strong>慧学　/　课程服务</strong><small id="version"></small></header>
+<main><h1>课程与考试</h1><p>教学演示 · 使用模拟数据</p>
+<section><h2>课程题库</h2><div id="questions"></div></section>
+<section><h2>成绩记录</h2><div id="scores"></div></section></main>
+<script>
+const get = path => fetch('/api/'+path).then(r => r.json());
+async function init(){
+  const [h,c,q,s] = await Promise.all(['health','courses','questions','scores'].map(get));
+  document.getElementById('version').textContent='v'+h.version;
+  function show(id, rows){
+    for(const line of rows){
+      const p=document.createElement('p');
+      p.textContent=line;
+      document.getElementById(id).append(p);
+    }
+  }
+  show('questions', q.map(x=>c[x.course]+'　'+x.id+'　'+x.title));
+  show('scores', s.map(x=>c[x.course]+'　'+x.student+'　'+(x.score??'缺考')));
+}
+init();
+</script></html>
