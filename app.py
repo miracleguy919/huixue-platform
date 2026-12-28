@@ -8,6 +8,7 @@ from backend.data import COURSES, QUESTIONS, SCORES
 ROOT = Path(__file__).resolve().parent
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 PAGES = {"/": ("web/index.html", "text/html"), "/style.css": ("web/style.css", "text/css")}
+PAGES["/mobile"] = ("mobile/index.html", "text/html")
 
 
 def route(path, params):

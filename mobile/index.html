@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>慧学 · 移动课堂</title><link rel="stylesheet" href="/style.css">
+<style>main{max-width:480px;margin:24px auto}select{font:inherit;padding:10px;width:100%;border-radius:8px;background:white;color:#183b56}section{padding:18px}a{color:inherit}#summary{color:#007364;font-weight:bold}</style>
+<header><strong>慧学　/　移动课堂</strong><a href="/">网页版</a></header>
+<main><label for="course">选择课程</label><select id="course"></select>
+<section><h2>考试概览</h2><div id="summary"></div></section>
+<section><h2>题目清单</h2><div id="list"></div></section><small>课程实验 · 合成数据</small></main>
+<script>
+const get = path => fetch('/api/'+path).then(r=>r.json());
+const select=document.querySelector('select');
+async function update(){
+  const key=select.value;
+  const [s,q]=await Promise.all(['scores','questions'].map(get));
+  if(key!==select.value)return;
+  const rows=s.filter(r=>r.course===key && r.score!==null);
+  document.getElementById('summary').textContent=rows.length ?
+    '实考 '+rows.length+' 人　平均 '+(rows.reduce((n,r)=>n+r.score,0)/rows.length).toFixed(1)+' 分':'暂无数据';
+  document.getElementById('list').replaceChildren(...q.filter(r=>r.course===key).map(r=>{
+    const p=document.createElement('p'); p.textContent=r.id+'　'+r.title;return p;
+  }));
+}
+get('courses').then(cs=>{Object.entries(cs).forEach(([k,v])=>select.add(new Option(v,k)));select.onchange=update;update()});
+</script></html>
