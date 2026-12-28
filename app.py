@@ -18,7 +18,8 @@ def route(path, params):
     if path == "/api/questions":
         return QUESTIONS
     if path == "/api/scores":
-        return SCORES
+        course = params.get("course")
+        return [r for r in SCORES if not course or r["course"] == course]
     return None
 
 
